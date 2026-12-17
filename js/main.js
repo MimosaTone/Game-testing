@@ -62,11 +62,20 @@ try {
   const canvasWrap = document.getElementById('canvas-wrap');
   const bottomHotbar = document.getElementById('bottom-hotbar');
 
+  const stackedLayout = window.matchMedia('(max-width: 1100px)');
+  const mobileHud = document.getElementById('mobile-hud');
+
   function resizeCanvasDisplay() {
     const aspect = GAME_CONFIG.canvasWidth / GAME_CONFIG.canvasHeight;
     const pad = 8;
     const availW = canvasWrap.clientWidth - pad;
-    const availH = canvasWrap.clientHeight - pad;
+    let availH = canvasWrap.clientHeight - pad;
+    if (stackedLayout.matches) {
+      // Stacked (phone/tablet) layout: size by width, but never taller than the
+      // visible screen below the sticky status bar (matters in landscape).
+      const hudH = mobileHud ? mobileHud.offsetHeight : 0;
+      availH = Math.max(200, window.innerHeight - hudH - pad);
+    }
     if (availW <= 0 || availH <= 0) return;
 
     let displayW = availW;
@@ -85,6 +94,34 @@ try {
   if (bottomHotbar) resizeObserver.observe(bottomHotbar);
   window.addEventListener('resize', resizeCanvasDisplay);
   requestAnimationFrame(resizeCanvasDisplay);
+
+  // Mirror key status into the compact mobile bar (only visible on small screens).
+  const mirror = (srcId, dstId) => {
+    const src = document.getElementById(srcId);
+    const dst = document.getElementById(dstId);
+    if (!src || !dst) return;
+    const sync = () => { dst.textContent = src.textContent; };
+    new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+    sync();
+  };
+  mirror('gold-value', 'mh-gold');
+  mirror('lives-value', 'mh-lives');
+  mirror('wave-value', 'mh-wave');
+
+  const mhStart = document.getElementById('mh-start');
+  const realStart = document.getElementById('start-wave-btn');
+  if (mhStart && realStart) {
+    const syncStart = () => {
+      mhStart.textContent = realStart.textContent;
+      mhStart.disabled = realStart.disabled;
+    };
+    new MutationObserver(syncStart).observe(realStart, {
+      childList: true, characterData: true, subtree: true, attributes: true,
+    });
+    mhStart.addEventListener('click', () => realStart.click());
+    syncStart();
+  }
+  stackedLayout.addEventListener?.('change', resizeCanvasDisplay);
 
   let floatingTexts = new FloatingTextManager();
   let lastFrameTime = performance.now();

@@ -4,10 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Meadow Defense</title>
-  <link rel="stylesheet" href="css/style.css?v=20260710h">
+  <link rel="stylesheet" href="css/style.css?v=20261216c">
 </head>
 <body>
   <div id="game-container">
+    <!-- Compact status bar, shown on phones/tablets only (see css: max-width 1100px) -->
+    <div id="mobile-hud" class="mobile-hud" aria-label="Quick status">
+      <span class="mh-stat mh-gold" title="Gold">◎ <b id="mh-gold">0</b></span>
+      <span class="mh-stat mh-lives" title="Lives">♥ <b id="mh-lives">0</b></span>
+      <span class="mh-stat mh-wave" title="Wave">Wave <b id="mh-wave">0</b></span>
+      <button type="button" id="mh-start" class="primary-btn">Start Wave</button>
+    </div>
     <div id="game-layout">
       <!-- LEFT: Run status & resources -->
       <aside id="left-panel" class="panel">
@@ -235,6 +242,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=20260710h"></script>
+  <script type="module" src="js/main.js?v=20261216b"></script>
 </body>
 </html>

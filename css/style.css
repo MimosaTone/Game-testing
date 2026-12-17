@@ -594,6 +594,7 @@ body {
 /* ── Center stage ── */
 #center-stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   min-width: 0;
   min-height: 0;
@@ -2471,5 +2472,103 @@ body.theme-emerald {
     height: auto;
     max-height: 420px;
     border-left: none;
+  }
+}
+
+/* ── Mobile / small-screen layout ──
+   Map first, build bar right under it, then selection/upgrades, then run status.
+   A sticky status bar keeps gold, lives, wave and Start Wave in reach. */
+.mobile-hud {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  #game-container {
+    overflow: visible;
+  }
+
+  .mobile-hud {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--panel-header);
+    border-bottom: 1px solid var(--panel-border);
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+
+  .mobile-hud .mh-stat {
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+
+  .mobile-hud .mh-stat b {
+    color: var(--text-primary);
+    font-size: 16px;
+  }
+
+  .mobile-hud .mh-gold b { color: var(--gold); }
+  .mobile-hud .mh-lives b { color: var(--lives); }
+  .mobile-hud .mh-wave b { color: var(--wave); }
+
+  .mobile-hud #mh-start {
+    margin-left: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  /* Let tracks shrink below their content width — this is what stopped the
+     map and panels from stretching wider than the screen. */
+  #game-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  #center-stage {
+    order: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+    max-width: 100vw;
+  }
+
+  #right-panel {
+    order: 2;
+    max-height: none;
+    border-top: 1px solid var(--panel-border);
+  }
+
+  #left-panel {
+    order: 3;
+    border-bottom: none;
+    border-top: 1px solid var(--panel-border);
+  }
+
+  #canvas-wrap {
+    height: auto;
+    padding: 4px 0;
+  }
+
+  #game-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 600;
+    touch-action: manipulation;
+  }
+
+  #bottom-hotbar,
+  #hotbar-cards,
+  #hotbar-tabs {
+    max-width: 100%;
+  }
+
+  button,
+  .hotbar-card {
+    touch-action: manipulation;
   }
 }
