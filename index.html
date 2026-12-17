@@ -2,12 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" id="viewport-meta" content="width=device-width, initial-scale=1.0">
+  <script>
+    /* Saved layout choice: on small screens, "desktop" renders the full desktop layout
+       (scaled to fit) instead of the phone layout. Applied before first paint. */
+    (function () {
+      try {
+        if (localStorage.getItem('meadow-layout') === 'desktop' && (matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) <= 600)) {
+          document.getElementById('viewport-meta').setAttribute('content', 'width=1280');
+          document.documentElement.classList.add('force-desktop');
+        }
+      } catch (e) { /* storage unavailable: stay on the automatic layout */ }
+    })();
+  </script>
   <title>Meadow Defense</title>
-  <link rel="stylesheet" href="css/style.css?v=20260710h">
+  <link rel="stylesheet" href="css/style.css?v=20261216e">
 </head>
 <body>
   <div id="game-container">
+    <!-- Compact status bar, shown on phones/tablets only (see css: max-width 1100px) -->
+    <div id="mobile-hud" class="mobile-hud" aria-label="Quick status">
+      <span class="mh-stat mh-gold" title="Gold">◎ <b id="mh-gold">0</b></span>
+      <span class="mh-stat mh-lives" title="Lives">♥ <b id="mh-lives">0</b></span>
+      <span class="mh-stat mh-wave" title="Wave">Wave <b id="mh-wave">0</b></span>
+      <button type="button" id="mh-layout" class="mh-icon-btn hidden" title="Switch to desktop view" aria-label="Switch to desktop view">🖥</button>
+      <button type="button" id="mh-start" class="primary-btn">Start Wave</button>
+    </div>
     <div id="game-layout">
       <!-- LEFT: Run status & resources -->
       <aside id="left-panel" class="panel">
@@ -131,6 +151,9 @@
             <button type="button" id="sell-mode-btn" class="secondary-btn">Sell Mode</button>
           </div>
           <div class="control-row action-row">
+            <button type="button" id="layout-toggle-btn" class="secondary-btn full-width hidden">🖥 Switch to desktop view</button>
+          </div>
+          <div class="control-row action-row">
             <button type="button" id="export-save-btn" class="secondary-btn">Export Save Code</button>
             <button type="button" id="import-save-btn" class="secondary-btn">Import Save Code</button>
           </div>
@@ -235,6 +258,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=20260710h"></script>
+  <script type="module" src="js/main.js?v=20261216e"></script>
 </body>
 </html>
