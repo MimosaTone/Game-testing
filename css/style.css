@@ -2515,6 +2515,43 @@ body.theme-emerald {
   .mobile-hud .mh-lives b { color: var(--lives); }
   .mobile-hud .mh-wave b { color: var(--wave); }
 
+  .mobile-hud .mh-icon-btn {
+    margin-left: auto;
+    flex: none;
+    padding: 6px 10px;
+    font-size: 16px;
+    line-height: 1;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .mobile-hud .mh-icon-btn:not(.hidden) + #mh-start {
+    margin-left: 0;
+  }
+
+  .mobile-hud {
+    gap: 6px 10px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 400px) {
+    .mobile-hud {
+      padding: 6px 8px;
+      font-size: 13px;
+      gap: 4px 8px;
+    }
+    .mobile-hud .mh-stat b {
+      font-size: 14px;
+    }
+    .mobile-hud #mh-start {
+      padding: 7px 10px;
+      font-size: 13px;
+    }
+  }
+
   .mobile-hud #mh-start {
     margin-left: auto;
     padding: 8px 14px;
@@ -2571,4 +2608,10 @@ body.theme-emerald {
   .hotbar-card {
     touch-action: manipulation;
   }
+}
+
+/* Layout switch buttons are hidden unless the device is small (see main.js). */
+#layout-toggle-btn.hidden,
+#mh-layout.hidden {
+  display: none !important;
 }

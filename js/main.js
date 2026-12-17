@@ -123,6 +123,29 @@ try {
   }
   stackedLayout.addEventListener?.('change', resizeCanvasDisplay);
 
+  // Layout switch: on small screens, flip between the phone layout and the full desktop layout.
+  // The choice is saved and applied on the next load (see the inline script in index.html).
+  const isSmallDevice = window.matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) <= 600;
+  const forcedDesktop = document.documentElement.classList.contains('force-desktop');
+  const layoutButtons = [document.getElementById('layout-toggle-btn'), document.getElementById('mh-layout')];
+  const layoutLabel = forcedDesktop ? 'Switch to phone view' : 'Switch to desktop view';
+  const layoutIcon = forcedDesktop ? '📱' : '🖥';
+  for (const btn of layoutButtons) {
+    if (!btn) continue;
+    btn.classList.toggle('hidden', !isSmallDevice);
+    btn.title = layoutLabel;
+    btn.setAttribute('aria-label', layoutLabel);
+    btn.textContent = btn.id === 'mh-layout' ? layoutIcon : `${layoutIcon} ${layoutLabel}`;
+    btn.addEventListener('click', () => {
+      if (game.phase === 'wave'
+        && !window.confirm('A wave is in progress. Switching layouts reloads the page and restarts this wave. Switch anyway?')) {
+        return;
+      }
+      try { localStorage.setItem('meadow-layout', forcedDesktop ? 'phone' : 'desktop'); } catch { /* ignore */ }
+      location.reload();
+    });
+  }
+
   let floatingTexts = new FloatingTextManager();
   let lastFrameTime = performance.now();
 
