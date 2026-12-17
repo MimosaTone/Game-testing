@@ -97,10 +97,12 @@ export class Economy {
     let total = 0;
 
     if (supportModsFn) {
+      // Per-farm calc sees a single farm (network mult = 1), so reapply the network bonus here.
+      const networkMult = 1 + ECONOMY_CONFIG.farmNetworkBonus * Math.max(0, farms.length - 1);
       for (const farm of farms) {
         const farmMult = supportModsFn(farm.gridX, farm.gridY);
         const singleIncome = calculateFarmIncome([farm], this.waveNumber, mods);
-        total += Math.round(singleIncome * farmMult);
+        total += Math.round(singleIncome * networkMult * farmMult);
       }
       this._farmSupportMult = farms.length > 0 ? total / Math.max(1, calculateFarmIncome(farms, this.waveNumber, mods)) : 1;
     } else {
@@ -155,7 +157,6 @@ export class Economy {
 
   resetWaveKillGold() {
     this.lastWaveKillGold = 0;
-    this._investmentManager = null;
   }
 
   setInvestmentManager(manager) {
